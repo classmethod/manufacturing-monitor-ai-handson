@@ -55,11 +55,11 @@ jobs:
           sqlite3 ":memory:" "CREATE TABLE test(id INTEGER, name TEXT); INSERT INTO test VALUES(1, 'hello'); SELECT * FROM test;"
 
       - name: §6 Install spec-kit
-        run: uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v0.8.0
-      - name: §6 Verify specify (must be v0.8.0)
+        run: uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1.4.5
+      - name: §6 Verify specify (must be v1.4.5)
         run: |
           specify --version
-          specify --version | grep -q "0\.8\.0"
+          specify --version | grep -q "1\.4\.5"
 
       - name: §7 Install pnpm
         run: |
@@ -140,12 +140,12 @@ jobs:
         run: sqlite3 --version
 
       - name: §6 Install spec-kit
-        run: uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v0.8.0
-      - name: §6 Verify specify (must be v0.8.0)
+        run: uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1.4.5
+      - name: §6 Verify specify (must be v1.4.5)
         shell: pwsh
         run: |
           specify --version
-          if (-not ((specify --version) -match "0\.8\.0")) { throw "specify version mismatch" }
+          if (-not ((specify --version) -match "1\.4\.5")) { throw "specify version mismatch" }
 
       - name: §7 Install pnpm
         shell: pwsh

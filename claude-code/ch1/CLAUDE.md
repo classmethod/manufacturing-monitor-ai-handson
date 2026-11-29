@@ -1,8 +1,3 @@
-<!-- SPECKIT START -->
-For additional context about technologies to be used, project structure,
-shell commands, and other important information, read the current plan
-<!-- SPECKIT END -->
-
 ## Output language
 
 - 成果物（spec.md / plan.md / tasks.md などの本文）は日本語で記述する。spec-kit テンプレ由来のセクション見出し（`User Scenarios & Testing` 等）と checklist は英語のまま残してよい。

@@ -19,7 +19,7 @@
 | [uv](https://docs.astral.sh/uv/)                                      | >=0.13.5   | Astral                     | 全章: Pythonパッケージ管理・タスク実行       |
 | [Claude Code](https://docs.claude.com/en/docs/claude-code/quickstart) | >=2.1.119  | Anthropic                  | 全章: AIコーディングエージェント             |
 | [SQLite3](https://www.sqlite.org/)                                    | 3.x        | SQLite Consortium          | 全章: DBレコード確認                         |
-| [spec-kit](https://github.com/github/spec-kit)                        | 0.8.0      | GitHub                     | ch1: Spec駆動スキル導入                      |
+| [spec-kit](https://github.com/github/spec-kit)                        | 1.4.5      | GitHub                     | ch1: Spec駆動スキル導入                      |
 | [Node.js](https://nodejs.org/)                                        | 22         | OpenJS Foundation          | ch3-playwright: playwright CLI の実行        |
 | [pnpm](https://pnpm.io/)                                              | 12.15.0    | pnpm                       | ch3-playwright: Node パッケージマネージャ    |
 | [playwright-cli](https://github.com/microsoft/playwright-cli)         | 0.1.22     | Microsoft                  | ch3-playwright: ブラウザ自動操作             |
@@ -155,10 +155,10 @@ winget install -e --id SQLite.SQLite
 
 ### 6. spec-kit
 
-2026-04-23 リリースの `v0.8.0` を pin して `specify` CLI を `uv tool` で永続インストールします。
+2026-11-25 リリースの `v1.4.5` を pin して `specify` CLI を `uv tool` で永続インストールします。
 
 ```bash
-uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v0.8.0
+uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1.4.5
 ```
 
 動作確認します。
