@@ -54,20 +54,25 @@ uv run python db/seed.py   # ch1 相当のDB準備
 claude
 ```
 
+起動したら、モデルを `opusplan` に切り替えます。
+
 ```text
 /model opusplan
-/effort high
 ```
 
 > [!NOTE]
-> `opusplan` は Plan モードのみ Opus を使い、それ以外は Sonnet に自動切り替えするエイリアスです。AWS Bedrock 経由の場合も同じエイリアスが使えますが、1M コンテキストを使いたい場合は起動前に以下を設定してください。
+> `opusplan` は Plan モードでは `opus`、それ以外のモードでは `sonnet` を使うエイリアスです。claude.ai ログインや Anthropic API では Opus 5.5 / Sonnet 5.5 に解決され、どちらも標準で 1M コンテキストなので `[1m]` の指定は不要です。
+>
+> AWS Bedrock 経由でも `opusplan` は使えますが、`sonnet` の解決先が Sonnet 4.5 になります（`opus` は Opus 5.5）。実装フェーズも Sonnet 5 以降で動かしたい場合は、起動前にアカウントで有効な推論プロファイル ID を指定してください。
 >
 > ```bash
-> export ANTHROPIC_DEFAULT_OPUS_MODEL='us.anthropic.claude-opus-4-7[1m]'
+> export ANTHROPIC_DEFAULT_SONNET_MODEL='<Sonnet 5 以降の推論プロファイル ID>'
 > ```
+>
+> 以前の手順で `ANTHROPIC_DEFAULT_OPUS_MODEL='us.anthropic.claude-opus-4-7[1m]'` を設定している場合は外してください。Plan モードが Opus 4.7 に固定されてしまいます。Opus 4.7 以降と Sonnet 5 以降は Bedrock でも 1M コンテキストが標準です。
 
 > [!NOTE]
-> `/effort high` は推論深度（Effort Level）を high に固定します。デフォルト（auto / max 相当）だと推論が深くなり過ぎて応答が鈍るので、ハンズオンのテンポを保つために high で運用します。もっと深く考えさせたいときは `/effort max`、軽く流したいときは `/effort medium` など適宜切り替え可能です。
+> Effort Level（推論深度）はデフォルトのまま進めます。Opus 5.5 / Sonnet 5.5 のデフォルトは `medium` で、スコープの明確な実装タスクに向いた設定です。仕様をもっと深く詰めさせたいときは `/effort high` や `/effort xhigh`、テンポを優先したいときは `/effort low` に切り替えられます。以前に別のレベルを保存している場合は、`/effort auto` でデフォルトに戻せます。
 
 ## 1. UI仕様を作成する（約10分｜経過 約15分）
 
@@ -356,7 +361,7 @@ ch2 では画像入力で進めましたが、本格的なフロントエンド�
 |  ◯   | **/simplify**       | 未コミット差分の自動レビュー         | バンドル済み公式スキル                                                     |
 |  ◯   | **/plugin**         | プラグインの管理                     | install / marketplace add 等                                               |
 |      | **/terminal-setup** | ターミナル側のキー設定を書き込む     | VS Code 等で Shift+Enter 改行を有効化する公式手段                          |
-|      | **/effort**         | 推論深度（Effort Level）の切替       | low / medium / high / max / auto。講師は high 固定で運用                   |
+|      | **/effort**         | 推論深度（Effort Level）の切替       | low / medium / high / xhigh / max。`/effort auto` で保存したレベルを解除   |
 |      | **/context**        | コンテキスト使用量をグリッドで可視化 | 最適化提案や容量警告も表示。たまに棚卸しする感じ                           |
 |      | **/init**           | CLAUDE.md でプロジェクトを初期化     | `CLAUDE_CODE_NEW_INIT=1` で対話フロー                                      |
 |      | **/compact**        | 会話を要約しコンテキストを圧縮       | 引数で保持したい情報を指定可能                                             |
