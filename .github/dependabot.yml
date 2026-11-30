@@ -1,0 +1,11 @@
+# Dependabot bumps `uses:` and updates .github/workflows/actions.lock in the same PR.
+# gh actions-lock also reads the github-actions cooldown below for its fresh-tag notice
+# (only default-days is honored).
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7

@@ -12,6 +12,9 @@ on:
       - .github/workflows/setup-validation.yml
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   unix:
     name: ${{ matrix.os }}
@@ -22,6 +25,8 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: §1 Python --version (require 3.12+)
         run: python3 --version
@@ -107,6 +112,8 @@ jobs:
         shell: ${{ matrix.shell }}
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Pre-add common install dirs to GITHUB_PATH/ENV
         shell: pwsh
