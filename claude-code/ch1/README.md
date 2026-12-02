@@ -146,6 +146,9 @@ III. Anti-Abstraction — ラッパー / Repository / Manager / DTO / Factory �
 IV. YAGNI — 仕様で要求されていない機能（拡張性・設定可能性・汎用性）は実装しない。
 ```
 
+> [!TIP]
+> 生成された Markdown は、VS Code のプレビューを横に並べると読みやすくなります。ファイルを開いた状態で `Cmd+K` → `V`（Windows / Linux は `Ctrl+K` → `V`）を押すか、エディター右上のプレビューアイコンをクリックしてください。コマンドパレットの「Markdown: プレビューを横に表示」（Markdown: Open Preview to the Side）でも開けます。以降の `spec.md` / `plan.md` / `tasks.md` のレビューでも同じ方法が使えます。
+
 #### チェック項目
 
 - [ ] `.specify/memory/constitution.md` に 4 原則が反映されていること
@@ -183,6 +186,15 @@ IV. YAGNI — 仕様で要求されていない機能（拡張性・設定可能
 ```
 
 質問が来たらざっくり自己判断で回答してください。(今回のケースでは大枠前項でクリアされているため)
+
+> [!TIP]
+> `/speckit-clarify` は既定で選択肢を Markdown の表で示し、`A` などの記号を入力して回答する形式です。Claude Code の [`AskUserQuestion`](https://code.claude.com/docs/en/tools-reference) ツールを使うよう指示すれば、質問がターミナル上に選択式で表示され、選ぶだけで回答できます。選択肢にない答えは `Other` から自由入力できます。
+>
+> 指示はコマンドの引数に含める必要はありません。質問が表の形式で出てきた後に送っても、途中から選択式に切り替えられます。
+>
+> ```text
+> 質問は AskUserQuestion ツールを使い、選択式で出してください
+> ```
 
 #### チェック項目
 
