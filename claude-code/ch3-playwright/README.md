@@ -98,10 +98,17 @@ playwright-cli install-browser chromium --with-deps
 playwright-cli install-browser ffmpeg
 ```
 
-### 0.3. アプリケーションの起動
+### 0.3. VS Code で ch3-playwright フォルダを開く
+
+VS Code のメニュー「ファイル」→「フォルダーを開く...」から `claude-code/ch3-playwright` を選択します。前の章のフォルダを開いたまま進めず、**`ch3-playwright` ディレクトリそのもの**を開き直してください。1.2 で配置する playwright-cli スキル（`.claude/skills/`）は、Claude Code を起動したディレクトリから読み込まれます。
+
+フォルダを開いたら、メニュー「ターミナル」→「新しいターミナル」で統合ターミナルを開きます。統合ターミナルは開いたフォルダをカレントディレクトリとして起動するので、`cd` は不要です。
+
+### 0.4. アプリケーションの起動
+
+統合ターミナルで以下を実行します。
 
 ```bash
-cd ch3-playwright
 uv sync
 uv run python db/seed.py
 uv run streamlit run app.py
@@ -113,10 +120,9 @@ uv run streamlit run app.py
 
 ### 1.1. Claude Code を起動
 
-別ターミナルで ch3-playwright ディレクトリに移動し、Claude Code を起動します。
+Streamlit を起動したターミナルはそのままにして、メニュー「ターミナル」→「新しいターミナル」でもう 1 つ統合ターミナルを開き、Claude Code を起動します。新しいターミナルも `ch3-playwright` をカレントディレクトリとして起動します。
 
 ```bash
-cd ch3-playwright
 claude
 ```
 
