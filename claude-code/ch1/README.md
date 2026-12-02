@@ -253,38 +253,86 @@ IV. YAGNI — 仕様で要求されていない機能（拡張性・設定可能
 
 ## 2. 検証（約10分｜経過 約50分）
 
-Claude Code を終了し、ターミナルで検証します。
+Claude Code を終了し、ターミナルで検証します。以下のコマンドは 1 つずつ実行してください。
+
+### 2.1. DB にデータを投入する
+
+依存をインストールします。
 
 ```bash
-# 依存インストール & シード実行
 uv sync
-uv run python db/seed.py
+```
 
-# テスト実行（生成されていれば）
+`db/seed.py` で DB にデータを投入します。
+
+```bash
+uv run python db/seed.py
+```
+
+### 2.2. テストを実行する（生成されていれば）
+
+```bash
 uv run pytest -v
 ```
 
-sqlite3 CLIでデータを確認します。(※ db名は違う可能性があります。確認してください。)
+### 2.3. sqlite3 CLI でデータを確認する
+
+DB を開きます。(※ db名は違う可能性があります。確認してください。)
 
 ```bash
 sqlite3 data/manufacturing.db
 ```
 
-(※ table名は違う可能性があります。確認してください。)
+以降は `sqlite>` プロンプトで実行します。(※ table名は違う可能性があります。確認してください。)
+
+テーブル一覧を表示します。
 
 ```sql
 .tables
+```
+
+テーブル定義を表示します。
+
+```sql
 .schema equipment
+```
 
+> [!TIP]
+> テーブル名は `Tab` キーで補完できます。`.schema eq` のように先頭の数文字を入力して `Tab` を押すと、`equipment` のように実際のテーブル名まで補完されます。候補が複数あるときは、もう一度 `Tab` を押すと一覧が表示されます。`SELECT` 文の `FROM` の後でも同じように補完できるので、AI が付けたテーブル名がわからなくても補完で確認できます。補完が効かない環境では、`.tables` の結果を見て入力してください。
+
+各テーブルの件数を確認します。
+
+```sql
 SELECT COUNT(*) FROM equipment;
+```
+
+```sql
 SELECT COUNT(*) FROM status_logs;
+```
+
+```sql
 SELECT COUNT(*) FROM sensor_readings;
+```
 
+データの中身を確認します。
+
+```sql
 SELECT * FROM equipment;
+```
+
+```sql
 SELECT * FROM sensor_readings WHERE equipment_id = 1 LIMIT 5;
+```
 
+外部キーの設定を確認します。
+
+```sql
 PRAGMA foreign_key_list(status_logs);
+```
 
+sqlite3 を終了します。
+
+```sql
 .quit
 ```
 
