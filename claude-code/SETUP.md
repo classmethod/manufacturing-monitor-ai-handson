@@ -13,17 +13,18 @@
 
 > 表の版で動作確認済み。新しい版での利用を推奨（厳密 pin は不要）。古い版でも動作する可能性はありますが未検証です。受講する章に応じて必要なものをインストールしてください。
 
-| ツール                                                                | バージョン | 提供元                     | 用途                                         |
-| --------------------------------------------------------------------- | ---------- | -------------------------- | -------------------------------------------- |
-| [Python](https://www.python.org/)                                     | 3.12       | Python Software Foundation | 全章: アプリケーション実行                   |
-| [uv](https://docs.astral.sh/uv/)                                      | >=0.13.5   | Astral                     | 全章: Pythonパッケージ管理・タスク実行       |
-| [Claude Code](https://docs.claude.com/en/docs/claude-code/quickstart) | >=2.1.119  | Anthropic                  | 全章: AIコーディングエージェント             |
-| [SQLite3](https://www.sqlite.org/)                                    | 3.x        | SQLite Consortium          | 全章: DBレコード確認                         |
-| [spec-kit](https://github.com/github/spec-kit)                        | 1.4.5      | GitHub                     | ch1: Spec駆動スキル導入                      |
-| [Node.js](https://nodejs.org/)                                        | 22         | OpenJS Foundation          | ch3-playwright: playwright CLI の実行        |
-| [pnpm](https://pnpm.io/)                                              | 12.15.0    | pnpm                       | ch3-playwright: Node パッケージマネージャ    |
-| [playwright-cli](https://github.com/microsoft/playwright-cli)         | 0.1.22     | Microsoft                  | ch3-playwright: ブラウザ自動操作             |
-| [GitHub CLI](https://cli.github.com/)                                 | 2.90.0     | GitHub                     | ch3-skill-creator: `gh skill` で Skills 導入 |
+| ツール                                                                | バージョン | 提供元                     | 用途                                   |
+| --------------------------------------------------------------------- | ---------- | -------------------------- | -------------------------------------- |
+| [Python](https://www.python.org/)                                     | 3.12       | Python Software Foundation | 全章: アプリケーション実行             |
+| [uv](https://docs.astral.sh/uv/)                                      | >=0.13.5   | Astral                     | 全章: Pythonパッケージ管理・タスク実行 |
+| [Claude Code](https://docs.claude.com/en/docs/claude-code/quickstart) | >=2.1.119  | Anthropic                  | 全章: AIコーディングエージェント       |
+| [SQLite3](https://www.sqlite.org/)                                    | 3.x        | SQLite Consortium          | 全章: DBレコード確認                   |
+| [spec-kit](https://github.com/github/spec-kit)                        | 1.4.5      | GitHub                     | ch1: Spec駆動スキル導入                |
+| [Node.js](https://nodejs.org/)                                        | 22         | OpenJS Foundation          | ch3: playwright CLI の実行             |
+| [pnpm](https://pnpm.io/)                                              | 12.15.0    | pnpm                       | ch3: Node パッケージマネージャ         |
+| [playwright-cli](https://github.com/microsoft/playwright-cli)         | 0.1.22     | Microsoft                  | ch3: ブラウザ自動操作                  |
+| [GitHub CLI](https://cli.github.com/)                                 | 2.90.0     | GitHub                     | ch4: `gh skill` で Skills 導入         |
+| [elan](https://github.com/leanprover/elan)                            | 4.3.0      | Lean FRO                   | ch6: Lean 4 のツールチェーン管理       |
 
 ## インストール手順
 
@@ -269,27 +270,56 @@ gh auth status
 
 未認証の場合は `gh auth login` を実行してください。
 
+### 10. elan（Lean 4）
+
+ch6 で使う Lean 4 のツールチェーン管理ツール elan を、公式インストーラで入れます。Lean 本体は、ch6 で初めて `lake build` を実行したときに、`lean/lean-toolchain` に書かれた版が自動でダウンロードされます。
+
+```bash
+# macOS / Linux
+curl https://elan.lean-lang.org/elan-init.sh -sSf | sh
+```
+
+途中で選択肢が表示されたら、`1`（既定の設定でインストール）を選びます。インストール後、同じターミナルで次を実行して `PATH` を反映します。
+
+```bash
+source $HOME/.elan/env
+```
+
+<details>
+<summary>Windows (CMD / PowerShell)</summary>
+
+```powershell
+curl -O --location https://elan.lean-lang.org/elan-init.ps1
+powershell -ExecutionPolicy Bypass -f elan-init.ps1
+del elan-init.ps1
+```
+
+途中で選択肢が表示されたら、`1` を選びます。インストール後、ターミナルを開き直してください。
+
+</details>
+
+動作確認します。
+
+```bash
+elan --version
+# elan 4.3.0 以上であればOK
+```
+
 各チャプターの起動方法は [README.md](./README.md) のチャプター構成を参照してください。
 
 ## 付録: Pythonライブラリ一覧（参考情報）
 
 各チャプターディレクトリで `uv sync` を実行すると自動インストールされるため、以下のライブラリを事前に手動インストールする必要はありません。何が入るかの参考情報として掲載しています。
 
-| ライブラリ    | バージョン     | ch1 | ch2 | ch3-playwright | ch3-skill-creator | ch4 | ch5 | 用途                        |
-| ------------- | -------------- | --- | --- | -------------- | ----------------- | --- | --- | --------------------------- |
-| streamlit     | >=1.67.0       | ✓   | ✓   | ✓              | ✓                 | ✓   | ✓   | UIフレームワーク            |
-| pandas        | >=3.0.0        | ✓   | ✓   | ✓              | ✓                 | ✓   | ✓   | データフレーム処理          |
-| plotly        | >=7.0.0        | ✓   | ✓   | ✓              | ✓                 | ✓   | ✓   | インタラクティブチャート    |
-| openpyxl      | >=3.1.0        | ✓   | ✓   | ✓              | ✓                 | ✓   | ✓   | Excel読み込み               |
-| pytest        | >=9.2.0        | ✓   | ✓   | ✓              | ✓                 | ✓   | ✓   | テスト実行                  |
-| ruff          | >=0.17.0       |     |     |                |                   | ✓   | ✓   | リンター・フォーマッター    |
-| torch         | >=2.15.0       |     |     |                |                   |     | ✓   | PyTorch（推論バックエンド） |
-| transformers  | >=5.23.0,<5.24 |     |     |                |                   |     | ✓   | Hugging Face Transformers   |
-| sentencepiece | <0.2.2         |     |     |                |                   |     | ✓   | トークナイザー              |
-
-- transformers は 5.24 未満に制限しています。5.24 で `transformers.modeling_attn_mask_utils` が削除され、ch5 で使う PLaMo-Embedding のモデルコードが読み込めなくなるためです。
-- sentencepiece は 0.2.2 未満に制限しています。0.2.2 で `SentencePieceProcessor.Init` が削除され、ch5 で使う PLaMo-Embedding のトークナイザーが動作しなくなるためです。
-- sentencepiece 0.2.1（上記の制限で使える最新版）は Python 3.15 向けのパッケージを提供していません。ch5 は Python 3.12〜3.14 で実行してください。
+| ライブラリ | バージョン | ch1 | ch2 | ch3 | ch4 | ch5 | ch6 | 用途                     |
+| ---------- | ---------- | --- | --- | --- | --- | --- | --- | ------------------------ |
+| streamlit  | >=1.67.0   | ✓   | ✓   | ✓   | ✓   | ✓   | ✓   | UIフレームワーク         |
+| pandas     | >=3.0.0    | ✓   | ✓   | ✓   | ✓   | ✓   | ✓   | データフレーム処理       |
+| plotly     | >=7.0.0    | ✓   | ✓   | ✓   | ✓   | ✓   | ✓   | インタラクティブチャート |
+| openpyxl   | >=3.1.0    | ✓   | ✓   | ✓   | ✓   | ✓   | ✓   | Excel読み込み            |
+| pytest     | >=9.2.0    | ✓   | ✓   | ✓   | ✓   | ✓   | ✓   | テスト実行               |
+| ruff       | >=0.17.0   |     |     |     |     | ✓   | ✓   | リンター・フォーマッター |
+| hypothesis | >=6.177.1  |     |     |     |     |     | ✓   | プロパティベーステスト   |
 
 ## 付録: サプライチェーンセキュリティ方針
 
@@ -297,9 +327,10 @@ gh auth status
 
 - **Python ライブラリ**: 各チャプターの `uv.lock` に検証済みバージョンを記録。受講者は `uv sync` で同じ状態を再現できます
 - **npm 経由ツール（playwright-cli 等）**: `@0.1.22` のように **バージョン pin** してインストール
-- **Anthropic 公式プラグイン（ch3-skill-creator）**:
+- **Anthropic 公式プラグイン（ch4）**:
   - Claude Code 公式マーケットプレイス経由で `/plugin marketplace add anthropics/skills` を登録
   - `/plugin install skill-creator@anthropic-agent-skills` で取り込みます
   - 配布元は Anthropic 公式リポジトリ（`anthropics/skills`）に限定され、必要に応じて `anthropics/skills#v1.0.0` のようにタグ指定でバージョン pin 可能です
-- **ベースツール（Python / uv / Node.js / SQLite3 / GitHub CLI / Claude Code）**:
+- **ベースツール（Python / uv / Node.js / SQLite3 / GitHub CLI / Claude Code / elan）**:
   - 各プロジェクト公式のインストーラ／パッケージマネージャ経由のみを案内（環境差を避けるため厳密な pin は行いません）
+- **Lean 本体（ch6）**: 版を ch6 の `lean/lean-toolchain`（`leanprover/lean4:v4.37.1`）で固定します。Mathlib などの外部ライブラリは使いません
