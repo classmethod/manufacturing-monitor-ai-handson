@@ -1,3 +1,6 @@
+# Node 系
+node_modules/
+
 # seed.py で生成される DB ファイル
 data/
 

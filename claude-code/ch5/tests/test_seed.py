@@ -63,7 +63,12 @@ def test_record_counts(db_conn):
 def test_equipment_ids_sequential(db_conn):
     """設備IDが1〜8の連番であることを確認する。"""
     cur = db_conn.cursor()
-    ids = [row[0] for row in cur.execute("SELECT equipment_id FROM equipment ORDER BY equipment_id").fetchall()]
+    ids = [
+        row[0]
+        for row in cur.execute(
+            "SELECT equipment_id FROM equipment ORDER BY equipment_id"
+        ).fetchall()
+    ]
     assert ids == list(range(1, 9))
 
 
@@ -100,10 +105,12 @@ def test_equipment_roundtrip(db_conn, excel_wb):
         excel_rows.append((name, equipment_type, location, _to_date(installed_on)))
 
     cur = db_conn.cursor()
-    db_rows = cur.execute("SELECT name, type, location, installed_on FROM equipment ORDER BY equipment_id").fetchall()
+    db_rows = cur.execute(
+        "SELECT name, type, location, installed_on FROM equipment ORDER BY equipment_id"
+    ).fetchall()
 
     assert len(excel_rows) == len(db_rows)
-    for excel_row, db_row in zip(excel_rows, db_rows, strict=False):
+    for excel_row, db_row in zip(excel_rows, db_rows):
         assert excel_row == db_row
 
 
@@ -146,7 +153,8 @@ def test_sensor_readings_roundtrip(db_conn, excel_wb):
     db_map = {
         (eq_id, ts): (temp, vib, rpm, power, pressure)
         for eq_id, ts, temp, vib, rpm, power, pressure in cur.execute(
-            "SELECT equipment_id, timestamp, temperature, vibration, rpm, power_kw, pressure FROM sensor_readings"
+            "SELECT equipment_id, timestamp, temperature, vibration, rpm, power_kw, pressure "
+            "FROM sensor_readings"
         )
     }
 

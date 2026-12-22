@@ -1,15 +1,12 @@
 import sys
 from pathlib import Path
-
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import logging
 import sqlite3
 from datetime import datetime
-
 from openpyxl import load_workbook
-
-from db.connection import DB_PATH, apply_schema, connect
+from db.connection import connect, apply_schema, DB_PATH
 
 XLSX_PATH = Path(__file__).resolve().parent.parent / "sample_data.xlsx"
 
@@ -59,13 +56,8 @@ def _extract_sensor_readings(ws, valid_eq_ids: set) -> list[tuple]:
         power_kw = row[idx["power_kw"]]
         pressure = row[idx["pressure"]]
 
-        for field, val in [
-            ("設備ID", eq_id),
-            ("タイムスタンプ", ts_raw),
-            ("temperature", temperature),
-            ("vibration", vibration),
-            ("power_kw", power_kw),
-        ]:
+        for field, val in [("設備ID", eq_id), ("タイムスタンプ", ts_raw), ("temperature", temperature),
+                           ("vibration", vibration), ("power_kw", power_kw)]:
             if val is None:
                 raise ValueError(f"センサーデータ row {row_num}: 必須セル '{field}' が空")
 
@@ -100,13 +92,8 @@ def _extract_status_logs(ws, valid_eq_ids: set) -> list[tuple]:
         new_status = row[idx["変更後ステータス"]]
         reason = row[idx["理由"]]
 
-        for field, val in [
-            ("設備ID", eq_id),
-            ("発生日時", occurred_at_raw),
-            ("変更前ステータス", prev_status),
-            ("変更後ステータス", new_status),
-            ("理由", reason),
-        ]:
+        for field, val in [("設備ID", eq_id), ("発生日時", occurred_at_raw), ("変更前ステータス", prev_status),
+                           ("変更後ステータス", new_status), ("理由", reason)]:
             if val is None:
                 raise ValueError(f"ステータス変更履歴 row {row_num}: 必須セル '{field}' が空")
 
@@ -200,8 +187,7 @@ def main() -> int:
             if sr_dups or sl_dups:
                 logger.info(
                     "duplicates detected (last-write-wins): sensor_readings=%d, status_logs=%d",
-                    sr_dups,
-                    sl_dups,
+                    sr_dups, sl_dups,
                 )
 
             conn.execute(
@@ -239,5 +225,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     import sys
-
     sys.exit(main())
