@@ -105,7 +105,7 @@ manufacturing-monitor-ai-handson/
     ├── README.md
     ├── SETUP.md
     ├── .claude/      # rules / skills（sync-chapters など）
-    └── ch1/ … ch5_fin/（および ch3-playwright / ch3-skill-creator）
+    └── ch1/ … ch6/, ch6_fin/
 ```
 
 > [!NOTE]

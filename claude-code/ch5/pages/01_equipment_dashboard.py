@@ -1,9 +1,8 @@
 """設備ダッシュボード - センサーデータ・ステータス履歴"""
 
-import plotly.graph_objects as go
 import streamlit as st
-
-from db.connection import PARAM_LABELS, THRESHOLDS, query_df
+import plotly.graph_objects as go
+from db.connection import query_df, THRESHOLDS, PARAM_LABELS
 
 st.title("🔧 設備ダッシュボード")
 
@@ -44,11 +43,8 @@ if sensor_df.empty:
 st.subheader("センサーデータ推移")
 
 # 表示可能なパラメータを特定
-available_params = [
-    p
-    for p in ["temperature", "vibration", "rpm", "power_kw", "pressure"]
-    if sensor_df[p].notna().any() and (sensor_df[p] != 0).any()
-]
+available_params = [p for p in ["temperature", "vibration", "rpm", "power_kw", "pressure"]
+                    if sensor_df[p].notna().any() and (sensor_df[p] != 0).any()]
 
 if not available_params:
     st.info("表示可能なセンサーデータがありません。")
@@ -87,7 +83,7 @@ gauge_params = [p for p in available_params if gauge_row[p] is not None and gaug
 
 if gauge_params:
     gauge_cols = st.columns(len(gauge_params))
-    for col, param in zip(gauge_cols, gauge_params, strict=False):
+    for col, param in zip(gauge_cols, gauge_params):
         value = float(gauge_row[param])
         equip_thresholds = THRESHOLDS.get(selected["type"], {})
         threshold = equip_thresholds.get(param, {"warning": 50, "critical": 80})
@@ -95,27 +91,25 @@ if gauge_params:
 
         max_val = threshold["critical"] * 1.5
 
-        fig = go.Figure(
-            go.Indicator(
-                mode="gauge+number",
-                value=value,
-                title={"text": label},
-                gauge={
-                    "axis": {"range": [0, max_val]},
-                    "bar": {"color": "#1f77b4"},
-                    "steps": [
-                        {"range": [0, threshold["warning"]], "color": "#d4edda"},
-                        {"range": [threshold["warning"], threshold["critical"]], "color": "#fff3cd"},
-                        {"range": [threshold["critical"], max_val], "color": "#f8d7da"},
-                    ],
-                    "threshold": {
-                        "line": {"color": "red", "width": 2},
-                        "thickness": 0.75,
-                        "value": threshold["critical"],
-                    },
+        fig = go.Figure(go.Indicator(
+            mode="gauge+number",
+            value=value,
+            title={"text": label},
+            gauge={
+                "axis": {"range": [0, max_val]},
+                "bar": {"color": "#1f77b4"},
+                "steps": [
+                    {"range": [0, threshold["warning"]], "color": "#d4edda"},
+                    {"range": [threshold["warning"], threshold["critical"]], "color": "#fff3cd"},
+                    {"range": [threshold["critical"], max_val], "color": "#f8d7da"},
+                ],
+                "threshold": {
+                    "line": {"color": "red", "width": 2},
+                    "thickness": 0.75,
+                    "value": threshold["critical"],
                 },
-            )
-        )
+            },
+        ))
         fig.update_layout(margin=dict(t=60, b=20, l=30, r=30), height=250)
         col.plotly_chart(fig, use_container_width=True)
 
@@ -123,7 +117,7 @@ if gauge_params:
 tab_labels = [PARAM_LABELS.get(p, p) for p in available_params]
 tabs = st.tabs(tab_labels)
 
-for tab, param in zip(tabs, available_params, strict=False):
+for tab, param in zip(tabs, available_params):
     with tab:
         equip_thresholds = THRESHOLDS.get(selected["type"], {})
         threshold = equip_thresholds.get(param, {"warning": 50, "critical": 80})
@@ -131,16 +125,14 @@ for tab, param in zip(tabs, available_params, strict=False):
 
         fig = go.Figure()
 
-        fig.add_trace(
-            go.Scatter(
-                x=sensor_df["timestamp"],
-                y=sensor_df[param],
-                mode="lines+markers",
-                name=label,
-                line={"color": "#1f77b4", "width": 2},
-                marker={"size": 5, "color": "#1f77b4"},
-            )
-        )
+        fig.add_trace(go.Scatter(
+            x=sensor_df["timestamp"],
+            y=sensor_df[param],
+            mode="lines+markers",
+            name=label,
+            line={"color": "#1f77b4", "width": 2},
+            marker={"size": 5, "color": "#1f77b4"},
+        ))
 
         # 警告閾値ライン
         fig.add_hline(
@@ -165,16 +157,14 @@ for tab, param in zip(tabs, available_params, strict=False):
             normalized_ts = str(selected_ts).replace(" ", "T")
             matching = sensor_df[sensor_df["timestamp"] == normalized_ts]
             if not matching.empty:
-                fig.add_trace(
-                    go.Scatter(
-                        x=[selected_ts],
-                        y=[float(matching.iloc[0][param])] if matching.iloc[0][param] is not None else [0],
-                        mode="markers",
-                        marker={"color": "red", "size": 12, "symbol": "circle"},
-                        name="選択点",
-                        showlegend=False,
-                    )
-                )
+                fig.add_trace(go.Scatter(
+                    x=[selected_ts],
+                    y=[float(matching.iloc[0][param])] if matching.iloc[0][param] is not None else [0],
+                    mode="markers",
+                    marker={"color": "red", "size": 12, "symbol": "circle"},
+                    name="選択点",
+                    showlegend=False,
+                ))
 
         fig.update_layout(
             xaxis_title="時刻",
@@ -204,8 +194,7 @@ st.divider()
 # --- ステータス変更履歴 ---
 st.subheader("ステータス変更履歴")
 
-status_df = query_df(
-    """
+status_df = query_df("""
     SELECT
         occurred_at AS 日時,
         prev_status AS 変更前,
@@ -214,9 +203,7 @@ status_df = query_df(
     FROM status_logs
     WHERE equipment_id = ?
     ORDER BY occurred_at DESC
-""",
-    (equip_id,),
-)
+""", (equip_id,))
 
 if status_df.empty:
     st.info("この設備のステータス変更履歴はありません。")

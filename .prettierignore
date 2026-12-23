@@ -15,5 +15,5 @@ claude-code/ch1/CLAUDE.md
 
 # skill-creator が生成する成果物（受講者ごとに変わるため lint 不要）
 **/.claude/skills/daily-operations-report/
-claude-code/ch3-skill-creator/daily-operations-report-workspace/
-claude-code/ch3-skill-creator/reports/
+claude-code/ch4/daily-operations-report-workspace/
+claude-code/ch4/reports/
