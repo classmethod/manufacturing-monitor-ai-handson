@@ -25,19 +25,19 @@ uv run pytest -v
 uv run streamlit run app.py
 ```
 
-手順 4 は、手順 3 で判定器をビルドしてから実行してください。判定器が未ビルドの場合、`tests/test_alerts_spec.py` は失敗します。
+テストの実行（4）は、判定器のビルド（3）のあとに行ってください。判定器が未ビルドの場合、`tests/test_alerts_spec.py` は失敗します。
 
 ## ch6 で追加したファイル
 
 | ファイル                        | 内容                                                                                               |
 | ------------------------------- | -------------------------------------------------------------------------------------------------- |
 | `db/alerts.py`                  | アラート検索の実装 `find_alerts`                                                                   |
-| `tests/test_alerts_property.py` | 手順 2 のプロパティベーステストの一例（5 つの性質を確かめる）                                      |
+| `tests/test_alerts_property.py` | ch6 の手順 3 で書くプロパティベーステストの一例（5 つの性質を確かめる）                            |
 | `tests/test_alerts_spec.py`     | 判定器 `alert-check` を呼ぶプロパティベーステスト                                                  |
 | `lean/AlertSpec.lean`           | 仕様（`classify` / `hits` / `page` / `Spec`）、性質の定理、判定関数 `checkSpec` と `checkSpec_iff` |
 | `lean/Main.lean`                | 判定器 `alert-check` の入出力（JSON Lines を読んで合否を返す）                                     |
 
-`lean/AlertSpec.lean` には、手順 4.1 の 3 つの定理に加え、手順 10.1 の `spec_sorted` と `spec_numFound_ignores_below` も証明済みです。
+`lean/AlertSpec.lean` には、ch6 の手順 6.1 の 3 つの定理に加え、手順 12.1 の `spec_sorted` と `spec_numFound_ignores_below` も証明済みです。
 
 ## 注意事項
 

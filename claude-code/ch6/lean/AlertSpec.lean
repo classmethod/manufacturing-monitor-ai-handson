@@ -56,11 +56,11 @@ structure Response where
 def WellFormed (env : Env) : Prop :=
   env.readings.Pairwise (fun a b => a.ts < b.ts)
 
-/-! ## ここから下に仕様を書く（手順 3〜5）
+/-! ## ここから下に仕様を書く（手順 5〜7）
 
-- `classify` / `hits` / `page` / `Spec`（手順 3）
-- 仕様の性質の定理（手順 4）
-- `checkSpec` と `checkSpec_iff`（手順 5）
+- `classify` / `hits` / `page` / `Spec`（手順 5）
+- 仕様の性質の定理（手順 6）
+- `checkSpec` と `checkSpec_iff`（手順 7）
 -/
 
 end AlertSpec

@@ -1,7 +1,8 @@
-"""find_alerts のプロパティベーステスト（受講者が手順 2 で Claude Code に書かせる想定の参考実装）"""
+"""find_alerts のプロパティベーステスト（受講者が手順 3 で Claude Code に書かせる想定の参考実装）"""
 
 import sqlite3
 from datetime import datetime, timedelta
+from typing import NamedTuple
 
 from hypothesis import given, settings
 from hypothesis import strategies as st
@@ -13,15 +14,25 @@ EQUIPMENT_TYPE = "テスト機"
 BASE = datetime(2026, 3, 1)
 
 
+class Case(NamedTuple):
+    """Hypothesis が作る入力。失敗したときに、どの値が何かが名前付きで表示される"""
+
+    warning: float  # しきい値も Hypothesis が作る（実際の設備のしきい値は使わない）
+    critical: float
+    readings: list[tuple[int, float]]  # (BASE からの秒数, 計測値)
+    start: int
+    rows: int
+
+
 @st.composite
-def cases(draw):
+def cases(draw) -> Case:
     warning = draw(st.integers(1, 9000)) / 100
     critical = draw(st.integers(int(warning * 100), 12000)) / 100
     seconds = draw(st.lists(st.integers(0, 7 * 24 * 3600), max_size=30, unique=True))
     values = [draw(st.integers(0, 15000)) / 100 for _ in seconds]
     start = draw(st.integers(0, len(seconds) + 2))
     rows = draw(st.integers(0, len(seconds) + 2))
-    return warning, critical, list(zip(seconds, values, strict=True)), start, rows
+    return Case(warning, critical, list(zip(seconds, values, strict=True)), start, rows)
 
 
 def build_db(readings) -> sqlite3.Connection:
@@ -42,7 +53,7 @@ def build_db(readings) -> sqlite3.Connection:
 
 @settings(max_examples=300, deadline=None)
 @given(cases())
-def test_find_alerts_properties(case):
+def test_find_alerts_properties(case: Case):
     warning, critical, readings, start, rows = case
     thresholds = {EQUIPMENT_TYPE: {"temperature": {"warning": warning, "critical": critical}}}
     resp = find_alerts(build_db(readings), 1, "temperature", start=start, rows=rows, thresholds=thresholds)

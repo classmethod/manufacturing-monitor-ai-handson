@@ -54,7 +54,7 @@ ch5の演習（ruff check --fix + ruff format）により、ch6では以下の�
 ch6とch6_finで以下のファイルは差分があって正しい（ch6の演習の成果物）。
 
 - `lean/AlertSpec.lean` — 仕様・定理・`checkSpec` / `checkSpec_iff` を証明済み（ch6 は型定義だけの雛形）
-- `tests/test_alerts_property.py` — 新規（手順 2 のプロパティベーステストの一例）
+- `tests/test_alerts_property.py` — 新規（手順 3 のプロパティベーステストの一例）
 
 ch6_fin に `images/` はない（ch6_fin の README は図を使わない）。
 
